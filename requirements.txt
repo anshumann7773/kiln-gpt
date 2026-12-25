@@ -1,0 +1,8 @@
+torch>=2.4
+numpy
+regex
+tiktoken
+pyarrow
+huggingface_hub
+pytest
+matplotlib

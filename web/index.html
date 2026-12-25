@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln: a GPT trained from scratch, running in your browser</title>
+<meta name="description" content="Chat with a small language model that was built from scratch: own tokenizer, own training code, one T4 GPU. It runs on your own computer, no server.">
+<meta property="og:title" content="Kiln: a GPT trained from scratch">
+<meta property="og:description" content="A small chat model built from an empty tokenizer and random weights. It runs in your browser and shows how sure it was about every word.">
+<meta property="og:image" content="share.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 28V14a10 10 0 0 1 20 0v14z' fill='%23f59e0b'/><path d='M11 28v-8a5 5 0 0 1 10 0v8z' fill='%23161b2e'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="./" aria-label="Kiln, start a new chat">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 28V14a10 10 0 0 1 20 0v14z"/><path class="door" d="M11 28v-8a5 5 0 0 1 10 0v8z"/></svg>
+    Kiln
+  </a>
+  <p class="tagline">A GPT trained from scratch on one GPU. It runs here, on your computer.</p>
+  <nav>
+    <a href="https://github.com/anshumann7773/kiln-gpt">How it was built</a>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="chat" aria-label="Conversation">
+    <div id="load" class="load" role="status">
+      <p id="load-text">Downloading the model</p>
+      <div class="bar"><div id="load-bar"></div></div>
+      <p class="fine" id="load-fine">About 42 MB, once. After that it works offline.</p>
+    </div>
+
+    <div id="log" class="log" aria-live="polite">
+      <div id="empty" class="empty" hidden>
+        <h1>Ask it something simple.</h1>
+        <p>Kiln has about <span id="param-count">50 million</span> parameters, less than half of GPT-2 small. It knows some facts, gets many wrong, and can't do maths reliably. Every word it writes glows by how sure it was. Click a word to see what else it considered and what it was looking at.</p>
+        <div class="starters" id="starters"></div>
+      </div>
+    </div>
+
+    <form id="ask" class="ask" autocomplete="off">
+      <label for="q" class="sr">Your message</label>
+      <textarea id="q" rows="1" placeholder="Message Kiln" disabled></textarea>
+      <button id="send" type="submit" disabled>Send</button>
+    </form>
+    <p class="meter" id="meter"></p>
+  </section>
+
+  <aside class="inspect" id="inspect" aria-label="Inspect a word">
+    <div id="inspect-empty" class="inspect-empty">
+      <h2>Inside one word</h2>
+      <p>Click any word in an answer.</p>
+      <div class="legend" aria-hidden="true">
+        <span>unsure</span><i></i><span>sure</span>
+      </div>
+      <p class="fine">Brightness is the probability the model gave the word it picked.</p>
+    </div>
+    <div id="inspect-body" hidden>
+      <button type="button" id="close-inspect" class="close" aria-label="Close">Close</button>
+      <div class="picked">
+        <span id="pick-token" class="tokchip"></span>
+        <span id="pick-prob"></span>
+      </div>
+      <h3>What it considered</h3>
+      <ol id="alts" class="alts"></ol>
+      <h3>Where it looked</h3>
+      <p class="fine">Each square is one attention head (rows are layers 1 to <span id="n-layers">8</span>). Pick one to see which earlier tokens it read most.</p>
+      <div id="heads" class="heads" role="grid"></div>
+      <div id="looked" class="looked"></div>
+    </div>
+
+    <details class="settings">
+      <summary>Settings</summary>
+      <label>Temperature <output id="temp-out">0.7</output>
+        <input id="temp" type="range" min="0" max="1.5" step="0.1" value="0.7">
+      </label>
+      <p class="fine">0 always picks the most likely word. Higher values take more risks.</p>
+      <label>Longest answer <output id="max-out">300</output> tokens
+        <input id="max" type="range" min="50" max="600" step="50" value="300">
+      </label>
+      <button type="button" id="reset" class="quiet">Start a new chat</button>
+    </details>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
