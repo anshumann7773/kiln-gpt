@@ -33,8 +33,8 @@ engine written for the browser.
 | Random guess | | 25.0% | 25.0% | 25.0% |
 
 **The upgrade ladder.** Starting from the lecture's GPT-2 design and turning on
-one modern change at a time, at equal size, data and compute, the final design
-reaches **30% lower loss**. Most of that comes from how training starts and
+one modern change at a time, with the same layers, data and training time, the
+final design reaches **30% lower loss**. Most of that comes from how training starts and
 proceeds (zero-init, a separate output table, capped logits, the Muon
 optimiser), not from the architecture.
 

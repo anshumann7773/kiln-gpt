@@ -47,9 +47,10 @@ far more text, is clearly better there.
 
 ## The upgrade ladder
 
-Same model size (6 layers, width 384, 16.9M parameters), same data, same 30M
-training tokens, same 5 minutes each; one change turned on per row. Lower is
-better.
+Same layers (6 layers, width 384), same data, same 30M training tokens, same 5
+minutes each; one change turned on per row. Lower is better. The parameter count
+is not quite constant: 17.3M for the GPT-2 rows, 16.9M once rotary positions
+replace the position table, and 23.2M from the separate output table on.
 
 | Step | Validation bits per byte | vs GPT-2 design |
 |---|---:|---:|
@@ -76,6 +77,9 @@ What I take from it, and what I don't:
   Short runs reward whatever learns fastest early; at a full budget the gaps
   would be smaller. The rows are cumulative, so a row measures a change *given*
   all rows above it.
+- **The separate output table adds 6.3M parameters** (37% more), so part of
+  its -19.4% may come from size alone. The compute per token barely changes,
+  since the output layer is used either way.
 
 ## Chat tuning
 
