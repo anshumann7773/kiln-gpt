@@ -1,8 +1,9 @@
 # Kiln
 
 A small ChatGPT built from scratch: my own tokenizer, my own GPT, my own
-training code, trained for four hours on one free-tier NVIDIA T4, and a chat
-page that runs the model in your browser with no server.
+training code, trained for four hours on one NVIDIA T4 (the GPU Colab also
+offers for free), and a chat page that runs the model in your browser with no
+server.
 
 **[Chat with Kiln in your browser](https://anshumann7773.github.io/kiln-gpt/)**
 (downloads 42 MB once, then runs on your computer)

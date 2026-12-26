@@ -4,6 +4,7 @@ logits (up to 8-bit rounding, which PyTorch here applies too)."""
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -45,7 +46,7 @@ def test_engine_matches_pytorch(tmp_path, backend):
         for n, p in m.named_parameters():
             p.normal_(std=0.05 if "wte" not in n else 1.0)
     torch.save(dict(model=m.state_dict(), config=cfg.to_dict()), tmp_path / "m.pt")
-    subprocess.run(["python3", str(ROOT / "export.py"), "--model", str(tmp_path / "m.pt"), "--out", str(tmp_path / "m.bin"),
+    subprocess.run([sys.executable, str(ROOT / "export.py"), "--model", str(tmp_path / "m.pt"), "--out", str(tmp_path / "m.bin"),
                     "--tokenizer", str(ROOT / "tokenizer.json")], check=True, cwd=ROOT)
     seq = tok.encode("The mitochondria is the powerhouse of the cell, and")[:30]
     (tmp_path / "t.json").write_text(json.dumps(TEXTS))

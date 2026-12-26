@@ -41,7 +41,7 @@ of all three models are indistinguishable from guessing. That set is designed to
 defeat word statistics, and models of this size cannot do it.
 
 Honest reading: on ARC-Easy, pre-trained Kiln gets within about 2 points of GPT-2 small with a
-third of the parameters and two hours of a free-tier GPU. On HellaSwag (finishing
+third of the parameters and two hours on one T4. On HellaSwag (finishing
 an everyday sentence sensibly) it is barely above chance; GPT-2 small, trained on
 far more text, is clearly better there.
 
