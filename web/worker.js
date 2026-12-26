@@ -31,6 +31,12 @@ async function fetchWithProgress(url) {
   return buf.buffer;
 }
 
+// small seeded random number generator (mulberry32), for reproducible answers
+function seeded(a) {
+  return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
 function tokenText(id) {
   return model.tok.decode([id]);
 }
@@ -60,6 +66,7 @@ self.onmessage = async (e) => {
     } else if (m.type === "generate") {
       stopFlag = false;
       attention = [];
+      const rng = m.seed === null || m.seed === undefined ? Math.random : seeded(m.seed + fed.length);
       const tok = model.tok;
       // The conversation lives in the cache as tokens; only the new turn is read.
       const S = tok.special;
@@ -82,7 +89,7 @@ self.onmessage = async (e) => {
       const tGen = performance.now();
       let pending = [];
       while (n < maxNew) {
-        const s = sample(logits, { temperature: m.temperature, topK: m.topK || 40 });
+        const s = sample(logits, { temperature: m.temperature, topK: m.topK || 40, rng });
         if (end.has(s.token)) { reason = "end"; break; }
         if (model.pos >= model.cfg.seq_len) { reason = "full"; break; }
         const index = n;

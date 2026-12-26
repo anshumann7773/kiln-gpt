@@ -25,7 +25,7 @@ p.add_argument("--out", required=True)
 p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
 a = p.parse_args()
 device = torch.device(a.device)
-half = torch.float16 if device.type == "cuda" and not torch.cuda.is_bf16_supported() else torch.bfloat16
+half = torch.float16 if device.type == "cuda" and torch.cuda.get_device_capability()[0] < 8 else torch.bfloat16
 autocast = torch.autocast(device.type, dtype=half) if device.type == "cuda" else nullcontext()
 
 if a.model:

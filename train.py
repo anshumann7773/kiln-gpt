@@ -145,7 +145,7 @@ def main(argv=None):
     print(f"{total_steps} steps x {batch_tokens} tokens, {accum} micro-batches each; train data {train.total / 1e6:.0f}M tokens")
 
     opts = build_optimizers(model, a)
-    use_fp16 = device.type == "cuda" and not torch.cuda.is_bf16_supported()
+    use_fp16 = device.type == "cuda" and torch.cuda.get_device_capability()[0] < 8
     amp_dtype = torch.float16 if use_fp16 else torch.bfloat16
     autocast = torch.autocast(device.type, dtype=amp_dtype) if device.type == "cuda" else nullcontext()
     scaler = torch.amp.GradScaler(enabled=use_fp16)
@@ -168,7 +168,7 @@ def main(argv=None):
     fpt = model.flops_per_token()
 
     def evaluate():
-        bpb = bits_per_byte(fwd, val_file, tok, a.seq_len, a.micro_batch, int(a.eval_tokens), device, autocast)
+        bpb = bits_per_byte(model, val_file, tok, a.seq_len, a.micro_batch, int(a.eval_tokens), device, autocast)
         rec = dict(step=step, tokens=step * batch_tokens, bpb=bpb, time=elapsed)
         log.write(json.dumps(rec) + "\n")
         log.flush()

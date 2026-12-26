@@ -1,6 +1,8 @@
 // The chat page. The model itself runs in worker.js.
 const $ = (id) => document.getElementById(id);
-const MODEL_URL = new URLSearchParams(location.search).get("model") || "kiln.bin";
+const params = new URLSearchParams(location.search);
+const MODEL_URL = params.get("model") || "kiln.bin";
+const SEED = params.has("seed") ? +params.get("seed") : null;  // fixed seed: same answers every time
 
 const STARTERS = [
   "Who are you?",
@@ -62,7 +64,7 @@ function ask(text) {
   $("q").value = "";
   autosize();
   setBusy(true);
-  worker.postMessage({ type: "generate", text, temperature: +$("temp").value, maxNew: +$("max").value });
+  worker.postMessage({ type: "generate", text, temperature: +$("temp").value, maxNew: +$("max").value, seed: SEED });
 }
 
 function select(span) {

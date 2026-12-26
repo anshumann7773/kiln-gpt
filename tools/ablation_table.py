@@ -44,18 +44,16 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False})
-fig, ax = plt.subplots(figsize=(8, 4.6))
-cmap = plt.get_cmap("inferno")
-for k, (n, log) in enumerate(rows):
-    x = [r["tokens"] / 1e6 for r in log if r["step"] > 0]
-    y = [r["bpb"] for r in log if r["step"] > 0]
-    ax.plot(x, y, color=cmap(0.15 + 0.7 * k / max(1, len(rows) - 1)), lw=2 if n == "abl_5_muon" else 1.4, label=NAMES.get(n, n))
-ax.set_xlabel("training tokens (millions)")
-ax.set_ylabel("validation bits per byte (lower is better)")
-lo = min(min(r["bpb"] for r in log) for _, log in rows)
-ax.set_ylim(lo - 0.02, lo + 0.45)
-ax.legend(frameon=False, fontsize=9)
-ax.grid(alpha=0.25)
+fig, ax = plt.subplots(figsize=(9, 4.2))
+names = [NAMES.get(n, n) for n, _ in rows][::-1]
+vals = [log[-1]["bpb"] for _, log in rows][::-1]
+colors = ["#e8700f" if n == "abl_5_muon" else "#8a8fa8" for n, _ in rows][::-1]
+bars = ax.barh(names, vals, color=colors)
+for b, v in zip(bars, vals):
+    ax.text(v + 0.01, b.get_y() + b.get_height() / 2, f"{v:.3f} ({100 * (v / base - 1):+.1f}%)", va="center", fontsize=9)
+ax.set_xlim(1.0, max(vals) * 1.2)
+ax.set_xlabel("validation bits per byte after 30M tokens, lower is better")
+ax.grid(axis="x", alpha=0.25)
 fig.tight_layout()
 fig.savefig(Path(a.out) / "ablations.svg")
 print("wrote", Path(a.out) / "ablations.svg")

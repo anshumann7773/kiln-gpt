@@ -122,7 +122,7 @@ for o in opts:
     for g in o.param_groups:
         g["base_lr"] = g["lr"]
 
-use_fp16 = device.type == "cuda" and not torch.cuda.is_bf16_supported()
+use_fp16 = device.type == "cuda" and torch.cuda.get_device_capability()[0] < 8
 autocast = torch.autocast(device.type, dtype=torch.float16 if use_fp16 else torch.bfloat16) if device.type == "cuda" else nullcontext()
 scaler = torch.amp.GradScaler(enabled=use_fp16)
 steps = int(a.epochs * len(tr_x) / (a.micro_batch * a.accum))

@@ -1,0 +1,19 @@
+{
+ "model": "runs/chat/model.pt",
+ "params": 41943040,
+ "hellaswag": {
+  "accuracy": 0.2599083847839076,
+  "n": 10042,
+  "chance": 0.25
+ },
+ "arc_easy": {
+  "accuracy": 0.351010101010101,
+  "n": 2376,
+  "chance": 0.25016133557800224
+ },
+ "arc_challenge": {
+  "accuracy": 0.2440273037542662,
+  "n": 1172,
+  "chance": 0.25015642775881686
+ }
+}

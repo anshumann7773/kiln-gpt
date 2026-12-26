@@ -1,0 +1,19 @@
+{
+ "model": "runs/main/model.pt",
+ "params": 41943040,
+ "hellaswag": {
+  "accuracy": 0.25980880302728543,
+  "n": 10042,
+  "chance": 0.25
+ },
+ "arc_easy": {
+  "accuracy": 0.3640572390572391,
+  "n": 2376,
+  "chance": 0.25016133557800224
+ },
+ "arc_challenge": {
+  "accuracy": 0.21928327645051193,
+  "n": 1172,
+  "chance": 0.25015642775881686
+ }
+}
