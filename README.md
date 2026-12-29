@@ -76,7 +76,6 @@ The trained weights, the browser file and all logs are in the
 
 Andrej Karpathy's "Let's build GPT" lecture and his nanoGPT and nanochat
 projects, Keller Jordan's modded-nanogpt and Muon, Hugging Face's FineWeb-Edu
-and SmolTalk datasets. I built this project with the help of an AI coding
-assistant.
+and SmolTalk datasets. Built with help from AI tools.
 
 MIT licence.
