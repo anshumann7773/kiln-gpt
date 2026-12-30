@@ -18,7 +18,7 @@ time, with the same model size, data and number of training tokens.
 
 These choices follow Karpathy's own newer projects (nanochat) and Keller
 Jordan's modded-nanogpt speedrun. The point of this project is to measure them
-myself on a small GPU instead of copying them.
+on a small GPU instead of just copying them.
 
 ## Muon in one paragraph
 
